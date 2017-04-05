@@ -1,0 +1,58 @@
+This page covers the basics of everything you need to know to configure a ClojureScript build for the browser. `shadow-devtools` takes core of the most important settings for you so you just need to configure the basics.
+
+Please refer to the [using shadow-devtools page](usage) for details on how to use the compiler. This page only covers the configuration part.
+
+## Basic example
+
+`shadow-cljs.edn` config:
+
+```clojure
+[{:id :app
+  :target :browser
+
+  :public-dir "public/assets/app/js"
+  :public-path "/assets/app/js"
+
+  :modules
+  {:main
+   {:entries [my.app]}}
+  }]
+```
+
+This defines the `:app` build. It produces one module named `:main`. It will contain all compiled code that was referenced by the `my.app` "entry" namespaces and its dependencies.
+
+The compiler will produce one output file named `public/assets/app/js/main.js` which you can load in the browser using `/assets/app/js/main.js` path (via `:public-path`). The `:public-dir` is relative to your project root directory. I assume you are using a HTTP-Server to access your files, even in development. You may choose a relative `:public-path` as well but I recommend sticking to an absolute path.
+
+**One important note:** each build requires its own `:public-dir`, you may not put multiple builds into the same directory. This directory should also be exclusively owned by the build. There should be no other files in there. While `shadow-devtools` won't delete anything it is safer to leave it alone. The reason for this is that `shadow-devtools` will create many more files than just the `main.js` during development. This includes the source maps, the original sources and the generated sources. These files all end up in `public/assets/js/app/cljs-runtime/...` and would potentially conflict with files from other builds.
+
+You do not need to use a directory layout like the above but I recommend it since it allows you to also but other related assets for the build next to it without interfering with it. (ie. `public/assets/app/css` or `public/assets/app/img`). It also has you covered should you need room for more builds.
+
+### Why :modules?
+
+All `:browser` configurations are organized into `:modules`, even if you are just using one. These are Closure Modules (not UMD or generic JS modules), they only describe the way Closure is allowed to split the code into multiple files. By default you would only get one single file after Closure `:advanced` optimizations but sometimes you want to split this to reduce the amount of code the browser has to load initially. In `shadow-devtools` the `:modules` are also used during development, it will create "pseudo" module files (ie. `app.js`). There is no need to have different HTML for `:dev` or `:release` builds, you just work with the module files and the internals are hidden. The code is loaded in the same order as it would be in the `:advanced` build, so the behaviour should be as close as possible.
+
+```
+[{:id :app
+  :target :browser
+
+  :public-dir "public/assets/app/js"
+  :public-path "/assets/app/js"
+
+  :modules
+  {:main
+   {:entries [my.app]}
+   :extra
+   {:entries [my.app.extra]
+    :depends-on #{:main}}
+  }]
+```
+
+This will produce a `main.js` and an `extra.js`. `:depends-on` defines which other modules this module depends on, you may only have one module without a `:depends-on`. This will be the `default` module. `shadow-devtools` will do its best to move dependencies as close to the edges as possible. So everything only used by `my.app.extra` will end up in output file for `:extra`.
+
+### TBD
+ 
+Document:
+
+- manifest.json
+- Web Workers
+- lazy module loading
