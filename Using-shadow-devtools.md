@@ -20,13 +20,17 @@ This page only describes how to run the compiler, please refer to the dedicated 
 
 [![Clojars Project](https://img.shields.io/clojars/v/thheller/shadow-devtools.svg)](https://clojars.org/thheller/shadow-devtools)
 
-There are several ways to produce code for your builds. They all start by adding
+There are several ways to run `shadow-devtools`. They all start by adding the library to your `project.clj` `:dependencies`.
 
 ```clojure
 [thheller/shadow-devtools "0.1.2017040316"]
 ```
 
-to your `project.clj` `:dependencies`. I recommend to use the `:dev` profile. This is not a `:plugin`.
+I recommend to use the `:dev` profile, this is not a `:plugin`.
+
+The classpath of your project will be used to search for `.cljs` files. There is no other dedicated configuration for `shadow-devtools` in `project.clj`. If you have a dedicated path for your `.cljs` files add that directory to your `:source-paths`.
+
+TBD: add example `project.clj`.
 
 ### From the command line:
 
