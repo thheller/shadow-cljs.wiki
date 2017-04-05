@@ -52,15 +52,14 @@ lein run -m shadow.cljs.devtools.cli/release <build-id>
 ```clojure
 (require '[shadow.cljs.devtools.api :as cljs])
 
-(cljs/once {:build :your-build-id})
+(cljs/once :your-build-id)
 ;; or
-(cljs/release {:build :your-build-id})
+(cljs/release :your-build-id)
 ```
 
 The `shadow.cljs.devtools.api/dev` fn will turn your REPL into a CLJS REPL and auto-compile your project in the background:
-```
-(cljs/dev {:build :your-build-id})
-
+```clojure
+(cljs/dev :your-build-id)
 ```
 
 You can stop the build worker by exiting the REPL, just type `:repl/quit` or `:cljs/quit` which will drop you back down the the CLJ REPL you started with.
