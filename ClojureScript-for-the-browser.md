@@ -1,6 +1,6 @@
-This page covers the basics of everything you need to know to configure a ClojureScript build for the browser. `shadow-devtools` takes core of the most important settings for you so you just need to configure the basics.
+This page covers the basics of everything you need to know to configure a ClojureScript build for the browser. `shadow-devtools` takes care of the most important settings for you so you just need to configure the basics.
 
-Please refer to the [using shadow-devtools page](usage) for details on how to use the compiler. This page only covers the configuration part.
+Please refer to the [using shadow-devtools page](using-shadow-devtools) for details on how to use the compiler. This page only covers the configuration part.
 
 ## Basic example
 
@@ -19,7 +19,7 @@ Please refer to the [using shadow-devtools page](usage) for details on how to us
   }]
 ```
 
-This defines the `:app` build. It produces one module named `:main`. It will contain all compiled code that was referenced by the `my.app` "entry" namespaces and its dependencies.
+This defines the `:app` build. It defines one module named `:main`. It will contain all compiled code that was referenced by the `my.app` "entry" namespaces and its dependencies.
 
 The compiler will produce one output file named `public/assets/app/js/main.js` which you can load in the browser using `/assets/app/js/main.js` path (via `:public-path`). The `:public-dir` is relative to your project root directory. I assume you are using a HTTP-Server to access your files, even in development. You may choose a relative `:public-path` as well but I recommend sticking to an absolute path.
 
@@ -47,7 +47,7 @@ All `:browser` configurations are organized into `:modules`, even if you are jus
   }]
 ```
 
-This will produce a `main.js` and an `extra.js`. `:depends-on` defines which other modules this module depends on, you may only have one module without a `:depends-on`. This will be the `default` module. `shadow-devtools` will do its best to move dependencies as close to the edges as possible. So everything only used by `my.app.extra` will end up in output file for `:extra`.
+This will produce a `main.js` and an `extra.js`. `:depends-on` defines which other modules this module depends on, you may only have one module without a `:depends-on`, that will be the `default` module. In `:dev` mode the REPL and other devtools are injected into the `default` module. Beyond that `shadow-devtools` will do its best to move dependencies as close to the edges as possible. So everything only used by `my.app.extra` will end up in output file for `:extra`. Given that the REPL has some dependencies of its own which would move them to the `default` module this is not always possible. This should not matter in the end, the `:release` mode build will use the optimal setup.
 
 ### TBD
  
