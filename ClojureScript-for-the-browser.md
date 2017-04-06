@@ -59,7 +59,7 @@ You only need to add `:module-loader true` to your build config. The loader will
 At runtime you may use the `shadow.loader` namespace to load modules. You may also load a module eagerly by just using a `<script>` tag in your page.
 
 
-Config
+#### Config
 
 ```clojure
 [{:id :app
@@ -78,7 +78,7 @@ Config
   }]
 ```
 
-in Code
+#### Code
 
 ```clojure
 (ns my.app
