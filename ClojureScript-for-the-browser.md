@@ -106,6 +106,10 @@ in Code
 (loader/loaded? "extra")
 ```
 
+#### Caveats
+
+Using the loader is not without cost. It has a few dependencies which you may not be using otherwise. In my production app using `:module-loader true` adds about 8KB gzip'd to the default module. This will vary depending on how much of `goog.net`, `goog.events` you are already using. In `:dev` this will add much more due to `goog.debug` and `goog.log` but those will be removed in `:release` mode.
+
 ### TBD
  
 Document:
