@@ -43,11 +43,68 @@ All `:browser` configurations are organized into `:modules`, even if you are jus
    {:entries [my.app]}
    :extra
    {:entries [my.app.extra]
-    :depends-on #{:main}}
+    :depends-on #{:main}}}
   }]
 ```
 
 This will produce a `main.js` and an `extra.js`. `:depends-on` defines which other modules this module depends on, you may only have one module without a `:depends-on`, that will be the `default` module. In `:dev` mode the REPL and other devtools are injected into the `default` module. Beyond that `shadow-devtools` will do its best to move dependencies as close to the edges as possible. So everything only used by `my.app.extra` will end up in output file for `:extra`. Given that the REPL has some dependencies of its own which would move them to the `default` module this is not always possible. This should not matter in the end, the `:release` mode build will use the optimal setup.
+
+
+### Module Loader
+
+The compiler supports generating the required data for `goog.module.ModuleManager` to work. It exposes a simple interface to let you load modules on-demand at runtime.
+
+You only need to add `:module-loader true` to your build config. The loader will always be injected into the `default` module (the one everything else depends on).
+
+At runtime you may use the `shadow.loader` namespace to load modules. You may also load a module eagerly by just using a `<script>` tag in your page.
+
+
+Config
+
+```clojure
+[{:id :app
+  :target :browser
+
+  :public-dir "public/assets/app/js"
+  :public-path "/assets/app/js"
+
+  :module-loader true
+  :modules
+  {:main
+   {:entries [my.app]}
+   :extra
+   {:entries [my.app.extra]
+    :depends-on #{:main}}}
+  }]
+```
+
+in Code
+
+```clojure
+(ns my.app
+  (:require [shadow.loader :as loader]))
+
+(defn fn-to-call-on-load []
+  (js/console.log "extra loaded"))
+  
+(defn fn-to-call-on-error []
+  (js/console.log "extra load failed"))
+
+;; use any of these in response to some user action or event
+
+;; load a module, returns a goog.async.Deferred, use like a promise
+(-> (loader/load "extra")
+    (.then fn-to-call-on-load fn-to-call-on-error))
+
+;; load many, must be a JS array, also returns goog.async.Deferred
+(loader/load-many #js ["foo" "bar"])
+
+;; load with callback
+(loader/with-module "extra" fn-to-call-on-load)
+    
+;; check if a module is loaded
+(loader/loaded? "extra")
+```
 
 ### TBD
  
@@ -55,4 +112,3 @@ Document:
 
 - manifest.json
 - Web Workers
-- lazy module loading
