@@ -1,6 +1,6 @@
-# shadow-devtools
+# Usage
 
-- [Usage](Using-shadow-devtools)
+- [Introduction](Using-shadow-devtools)
 - [Leiningen](Leiningen)
 - [Boot](Boot)
 
