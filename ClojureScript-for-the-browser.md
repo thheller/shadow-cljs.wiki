@@ -106,13 +106,43 @@ At runtime you may use the `shadow.loader` namespace to load modules. You may al
 (loader/loaded? "extra")
 ```
 
-#### Caveats
+#### Loader Costs
 
 Using the loader is not without cost. It has a few dependencies which you may not be using otherwise. In my production app using `:module-loader true` adds about 8KB gzip'd to the default module. This will vary depending on how much of `goog.net`, `goog.events` you are already using. In `:dev` this will add much more due to `goog.debug` and `goog.log` but those will be removed in `:release` mode.
+
+
+## Web Workers
+
+`:modules` may also be used to generate `.js` file intended to be used as a Web Worker. You may declare any module (except the `default`) as a Web Worker by setting `:web-worker true`. The generated file will contain some additional bootstrap code which will load its dependencies automatically. The way `:modules` work also ensure that code used only be the worker will also only be in the final `.js` file for the worker.
+
+```clojure
+[{:id :app
+  :target :browser
+
+  :public-dir "public/assets/app/js"
+  :public-path "/assets/app/js"
+
+  :module-loader true
+  :modules
+  {:main
+   {:entries [my.app]}
+   :extra
+   {:entries [my.app.extra]
+    :depends-on #{:main}}}
+   :worker
+   {:entries [my.app.worker]
+    :depends-on #{:main}
+    :web-worker true}
+  }]
+```
+
+This will generate a `worker.js` file which you can use to start the Web Worker. It will have all code from the `:main` module available but not `:extra`. The code in the `my.app.worker` ns will only ever execute in the worker. Worker generation in `:dev` and `:release` mode.
+
+TBD: `:dev` currently does not support reloading code in the worker while it is running. I suggest shutting down all workers using the `:devtools` `:before-load` function and restarting it in the `:after-load`.
+
 
 ### TBD
  
 Document:
 
 - manifest.json
-- Web Workers
