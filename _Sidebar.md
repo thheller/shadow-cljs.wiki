@@ -4,6 +4,8 @@
 - [Leiningen](Leiningen)
 - [Boot](Boot)
 
+- [REPL](REPL)
+
 # Targets
 
 - [Browser](ClojureScript-for-the-browser)
