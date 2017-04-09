@@ -113,7 +113,7 @@ Using the loader is not without cost. It has a few dependencies which you may no
 
 ## Web Workers
 
-`:modules` may also be used to generate `.js` file intended to be used as a Web Worker. You may declare any module (except the `default`) as a Web Worker by setting `:web-worker true`. The generated file will contain some additional bootstrap code which will load its dependencies automatically. The way `:modules` work also ensure that code used only be the worker will also only be in the final `.js` file for the worker.
+`:modules` may also be used to generate `.js` file intended to be used as a Web Worker. You may declare any module (except the `default`) as a Web Worker by setting `:web-worker true`. The generated file will contain some additional bootstrap code which will load its dependencies automatically. The way `:modules` work also ensure that code used only by the worker will also only be in the final `.js` file for the worker. Each worker should have a dedicated CLJS namespace.
 
 ```clojure
 [{:id :app
@@ -139,7 +139,6 @@ Using the loader is not without cost. It has a few dependencies which you may no
 This will generate a `worker.js` file which you can use to start the Web Worker. It will have all code from the `:main` module available but not `:extra`. The code in the `my.app.worker` ns will only ever execute in the worker. Worker generation in `:dev` and `:release` mode.
 
 TBD: `:dev` currently does not support reloading code in the worker while it is running. I suggest shutting down all workers using the `:devtools` `:before-load` function and restarting it in the `:after-load`.
-
 
 ### TBD
  
