@@ -1,6 +1,13 @@
-This creates a standalone `.js` file intended to be called via `node script.js <command line args>`. It will call the `(demo.script/main <command line args>)` function on startup. This only ever produces the file specified in `:output-to` all other support files will be written to a temporary support directory in `:dev` mode. In `:release` mode the file is completely standalone and does not require anything else.
+### Code
 
-The [demo.script](https://github.com/thheller/shadow-devtools/blob/master/src/dev/demo/script.cljs) includes an example setup to make the live-reloading work. Given the nature of most `node.js` libraries some live-reloading might not work too well. The REPL should just work though.
+```clojure
+(ns demo.script)
+
+(defn main [& cli-args]
+  (prn "hello world"))
+```
+
+### Config
 
 ```clojure
 [{:id :script
@@ -10,10 +17,13 @@ The [demo.script](https://github.com/thheller/shadow-devtools/blob/master/src/de
   }]
 ```
 
+Please refer to the [using shadow-devtools page](using-shadow-devtools) for details on how to use the compiler. This page only covers the configuration part.
 
-While in development `shadow-devtools` requires 2 dependencies which you can install via `npm`.
+When compiled this results in a standalone `out/demo-script/script.js` file intended to be called via `node script.js <command line args>`. It will call the `(demo.script/main <command line args>)` function on startup.
 
-A `:release` mode build does not need these dependencies.
+This only ever produces the file specified in `:output-to` all other support files will be written to a temporary support directory in `:dev` mode. In `:release` mode the file is completely standalone and does not require anything else.
+
+While in development `shadow-devtools` requires 2 dependencies for the REPL and live-reloading of your code. You can install these via `npm` or copy create the file manually.
 
 In the directory of `:output-to` create a `package.json` (or use `npm` to create it for you).
 
@@ -25,3 +35,7 @@ In the directory of `:output-to` create a `package.json` (or use `npm` to create
   }
 }
 ```
+
+A `:release` mode build does not need these dependencies.
+
+The [demo.script](https://github.com/thheller/shadow-devtools/blob/master/src/dev/demo/script.cljs) includes an example setup to make the live-reloading work. Given the nature of most `node.js` libraries some live-reloading might not work too well.

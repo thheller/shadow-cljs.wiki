@@ -1,6 +1,18 @@
-This create a `.js` file intended to be consumed via the normal `node.js` `require` mechanism.
+This example creates a `lib.js` file intended to be consumed via the normal `node.js` `require` mechanism.
 
-As [:node-script](ClojureScript-for-node.js-scripts) this will only create the file specified in `:output-to`. The `:exports` map maps CLJS vars to the name they should be exported to.
+Please refer to the [using shadow-devtools page](using-shadow-devtools) for details on how to use the compiler. This page only covers the configuration part.
+
+### Code
+
+```clojure
+(ns demo.lib)
+
+(defn hello []
+  (prn "hello")
+  "hello")
+```
+
+### Configuration
 
 ```clojure
 [{:id :library
@@ -10,7 +22,8 @@ As [:node-script](ClojureScript-for-node.js-scripts) this will only create the f
   {:hello demo.lib/hello}}]
 ```
 
-And then consume it via
+### Runtime
+
 ```
 cd out/demo-library
 node
@@ -21,9 +34,10 @@ hello
 'hello'
 ```
 
-While in development `shadow-devtools` requires 2 dependencies which you can install via `npm`.
+As [:node-script](ClojureScript-for-node.js-scripts) this will only create the file specified in `:output-to`. The `:exports` map maps CLJS vars to the name they should be exported to.
 
-A `:release` mode build does not need these dependencies.
+
+While in development `shadow-devtools` requires 2 dependencies which you can install via `npm`.
 
 In the directory of `:output-to` create a `package.json` (or use `npm` to create it for you).
 
@@ -35,3 +49,6 @@ In the directory of `:output-to` create a `package.json` (or use `npm` to create
   }
 }
 ```
+
+A `:release` mode build does not need these dependencies.
+
