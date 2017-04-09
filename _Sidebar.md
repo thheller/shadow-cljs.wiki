@@ -3,7 +3,6 @@
 - [Introduction](Using-shadow-devtools)
 - [Leiningen](Leiningen)
 - [Boot](Boot)
-
 - [REPL](REPL)
 
 # Targets
