@@ -1,6 +1,8 @@
 # shadow-devtools
 
 - [Usage](Using-shadow-devtools)
+- [Leiningen](Leiningen)
+- [Boot](Boot)
 
 # Targets
 
