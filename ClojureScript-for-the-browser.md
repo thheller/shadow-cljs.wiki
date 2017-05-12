@@ -122,7 +122,6 @@ Using the loader is not without cost. It has a few dependencies which you may no
   :public-dir "public/assets/app/js"
   :public-path "/assets/app/js"
 
-  :module-loader true
   :modules
   {:main
    {:entries [my.app]}
@@ -140,8 +139,42 @@ This will generate a `worker.js` file which you can use to start the Web Worker.
 
 TBD: `:dev` currently does not support reloading code in the worker while it is running. I suggest shutting down all workers using the `:devtools` `:before-load` function and restarting it in the `:after-load`.
 
-### TBD
+# Production/Release Builds
  
-Document:
+By default the `:release` mode builds should just be a drop-in replacements for `:dev` mode builds. There should be no difference in the way you include them in your HTML. There are however a couple options you might want to use to allow caching of the generated output files.
 
-- manifest.json
+## :module-hash-names
+
+You can add `:module-hash-names true` to your build config which will automatically create a MD5 signature for each generated output module file. That means that a `:main` module will generate a `main.<md5hash>.js` instead of just the default `main.js`. This file can be cached forever since a file with different contents will have a new name.
+
+This however means that including these files in your HTML gets a bit more complicated. For this purpose `shadow-devtools` generates a `manifest.json` in the configured `:public-dir`.
+
+This file contains a JSON description of the module config together with an extra `"js-name"` property which maps the original module name to the hashed name. You can use this file in your server to figure out which files to include.
+
+Some additional information is include but you should only need these:
+
+```javascript
+[{"name":"main", "js-name":"main.md5hash.js", "depends-on":[], ...}
+ {"name":"extra", "js-name":"extra.md5hash.js", "depends-on":["main"], ...}]
+```
+
+I recommend using this `manifest.json` to configure the server side. `:dev` builds also produce this file and you may check this file for modifications to know when a new build completed. I use this file in production to know when a new CLJS release build should be loaded.
+
+## :bundle-foreign
+
+By default foreign includes (eg. CLJSJS packages) are included with each module, it will however be fairly common for your code to change more frequently than your dependencies. It is desireable to cache the foreign files for longer.
+
+Adding `:bundle-foreign :separate` (defaults to `:inline`) to your build config will produce an additional file for each module that has foreign dependencies.
+
+So you may get:
+
+- `public-dir/main.js`
+- `public-dir/extra-foreign-<md5hash>.js`
+- `public-dir/extra.js`
+
+The foreign files must be loaded before loading the actual module. When using the `:module-loader` this is done for you. Otherwise the `manifest.json` contains an extra `"foreign"` entry for each module which had foreign includes.
+
+
+
+#### TBD:
+- mention `shadow-util`?
