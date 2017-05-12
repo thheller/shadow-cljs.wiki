@@ -80,7 +80,7 @@ If you don't want/need those callback you may just use `:devtools {:autoload tru
 The pattern I recommend for live reloading looks something like this:
 
 ```clojure
-(ns the.app)
+(ns my.app)
 
 (defn start []
   ;; do whatever you need to start your app
