@@ -27,7 +27,7 @@ The compiler will produce one output file named `public/assets/app/js/main.js` w
 
 You do not need to use a directory layout like the above but I recommend it since it allows you to also but other related assets for the build next to it without interfering with it. (ie. `public/assets/app/css` or `public/assets/app/img`). It also has you covered should you need room for more builds.
 
-### Why :modules?
+#### Why :modules?
 
 All `:browser` configurations are organized into `:modules`, even if you are just using one. These are Closure Modules (not UMD or generic JS modules), they only describe the way Closure is allowed to split the code into multiple files. By default you would only get one single file after Closure `:advanced` optimizations but sometimes you want to split this to reduce the amount of code the browser has to load initially. In `shadow-devtools` the `:modules` are also used during development, it will create "pseudo" module files (ie. `app.js`). There is no need to have different HTML for `:dev` or `:release` builds, you just work with the module files and the internals are hidden.
 
@@ -50,7 +50,65 @@ All `:browser` configurations are organized into `:modules`, even if you are jus
 This will produce a `main.js` and an `extra.js`. `:depends-on` defines which other modules this module depends on, you may only have one module without a `:depends-on`, that will be the `default` module. In `:dev` mode the REPL and other devtools are injected into the `default` module. Beyond that `shadow-devtools` will do its best to move dependencies as close to the edges as possible. So everything only used by `my.app.extra` will end up in output file for `:extra`. Given that the REPL has some dependencies of its own which would move them to the `default` module this is not always possible. This should not matter in the end, the `:release` mode build will use the optimal setup.
 
 
-### Module Loader
+## Live-Reloading
+
+`shadow-devtools` will automatically recompile your code in `:dev` mode but it will not automatically reload JS code for you. You may enable this by adding a bit of `:devtools` configuration to your build:
+
+```clojure
+[{:id :app
+  :target :browser
+
+  :public-dir "public/assets/app/js"
+  :public-path "/assets/app/js"
+
+  :modules
+  {:main
+   {:entries [my.app]}
+   :extra
+   {:entries [my.app.extra]
+    :depends-on #{:main}}}
+    
+  :devtools
+  {:before-load my.app/stop
+   :after-load my.app/start}}]
+```
+
+`:before-load` should point to a function with no arguments that will be called before any code is reloaded. `:after-load` will be called once all files have been reloaded.
+
+If you don't want/need those callback you may just use `:devtools {:autoload true}` to enable live-reloading.
+
+The pattern I recommend for live reloading looks something like this:
+
+```clojure
+(ns the.app)
+
+(defn start []
+  ;; do whatever you need to start your app
+  (js/console.log "start"))
+  
+(defn stop []
+  ;; shutdown whatever start did but not init
+  (js/console.log "stop"))
+
+(defn ^:export init []
+  ;; put code here that will only ever be called ONCE
+  (js/console.log "init")
+  ;; then call start
+  (start))
+```
+
+Then configure the `:before-load` and `:after-load` as above.
+
+In your HTML you then include the JS and call the `init` function.
+ 
+```html
+<script src="/assets/app/js/main.js"></script>
+<script>my.app.init();</script>
+```
+
+This works in `:dev` and `:release` builds.
+
+## Module Loader
 
 The compiler supports generating the required data for `goog.module.ModuleManager` to work. It exposes a simple interface to let you load modules on-demand at runtime.
 
@@ -151,7 +209,7 @@ This however means that including these files in your HTML gets a bit more compl
 
 This file contains a JSON description of the module config together with an extra `"js-name"` property which maps the original module name to the hashed name. You can use this file in your server to figure out which files to include.
 
-Some additional information is include but you should only need these:
+Some additional information is included but you should only need these:
 
 ```javascript
 [{"name":"main", "js-name":"main.md5hash.js", "depends-on":[], ...}
