@@ -1,6 +1,6 @@
 # shadow-cljs: ClojureScript for JS devs
 
-*Preview Version*
+*Preview Version, looking for feedback via [reddit](https://www.reddit.com/r/Clojure/comments/6bgio1/shadowcljs_clojurescript_for_js_devs/) or [github issues](https://github.com/thheller/shadow-devtools/issues).*
 
 This tool is intended for JS developers with an existing JS codebase that want to get started with ClojureScript. The aim is to provide seamless integration with existing JS tools (eg. `webpack`, `browserify`, `babel`, `create-react-app`, ...) with as little configuration as possible.
 
