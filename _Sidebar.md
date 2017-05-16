@@ -1,6 +1,7 @@
 # Usage
 
 - [Introduction](Using-shadow-devtools)
+- [shadow-cljs via npm](ClojureScript-for-JS-Devs)
 - [Leiningen](Leiningen)
 - [Boot](Boot)
 - [REPL](REPL)
