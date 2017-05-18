@@ -1,6 +1,6 @@
-This page covers the basics of everything you need to know to configure a ClojureScript build for the browser. `shadow-devtools` takes care of the most important settings for you so you just need to configure the basics.
+This page covers the basics of everything you need to know to configure a ClojureScript build for the browser. `shadow-cljs` takes care of the most important settings for you so you just need to configure the basics.
 
-Please refer to the [using shadow-devtools page](using-shadow-devtools) for details on how to use the compiler. This page only covers the configuration part.
+Please refer to the [using shadow-cljs page](using-shadow-devtools) for details on how to use the compiler. This page only covers the configuration part.
 
 ## Basic example
 
@@ -23,13 +23,13 @@ This defines the `:app` build. It defines one module named `:main`. It will cont
 
 The compiler will produce one output file named `public/assets/app/js/main.js` which you can load in the browser using `/assets/app/js/main.js` path (via `:public-path`). The `:public-dir` is relative to your project root directory. I assume you are using a HTTP-Server to access your files, even in development. You may choose a relative `:public-path` as well but I recommend sticking to an absolute path.
 
-**One important note:** each build requires its own `:public-dir`, you may not put multiple builds into the same directory. This directory should also be exclusively owned by the build. There should be no other files in there. While `shadow-devtools` won't delete anything it is safer to leave it alone. The reason for this is that `shadow-devtools` will create many more files than just the `main.js` during development. This includes the source maps, the original sources and the generated sources. These files all end up in `public/assets/app/js/cljs-runtime/...` and would potentially conflict with files from other builds.
+**One important note:** each build requires its own `:public-dir`, you may not put multiple builds into the same directory. This directory should also be exclusively owned by the build. There should be no other files in there. While `shadow-cljs` won't delete anything it is safer to leave it alone. The reason for this is that `shadow-devtools` will create many more files than just the `main.js` during development. This includes the source maps, the original sources and the generated sources. These files all end up in `public/assets/app/js/cljs-runtime/...` and would potentially conflict with files from other builds.
 
 You do not need to use a directory layout like the above but I recommend it since it allows you to also but other related assets for the build next to it without interfering with it. (ie. `public/assets/app/css` or `public/assets/app/img`). It also has you covered should you need room for more builds.
 
 #### Why :modules?
 
-All `:browser` configurations are organized into `:modules`, even if you are just using one. These are Closure Modules (not UMD or generic JS modules), they only describe the way Closure is allowed to split the code into multiple files. By default you would only get one single file after Closure `:advanced` optimizations but sometimes you want to split this to reduce the amount of code the browser has to load initially. In `shadow-devtools` the `:modules` are also used during development, it will create "pseudo" module files (ie. `app.js`). There is no need to have different HTML for `:dev` or `:release` builds, you just work with the module files and the internals are hidden.
+All `:browser` configurations are organized into `:modules`, even if you are just using one. These are Closure Modules (not UMD or generic JS modules), they only describe the way Closure is allowed to split the code into multiple files. By default you would only get one single file after Closure `:advanced` optimizations but sometimes you want to split this to reduce the amount of code the browser has to load initially. In `shadow-cljs` the `:modules` are also used during development, it will create "pseudo" module files (ie. `app.js`). There is no need to have different HTML for `:dev` or `:release` builds, you just work with the module files and the internals are hidden.
 
 ```clojure
 [{:id :app
@@ -47,12 +47,12 @@ All `:browser` configurations are organized into `:modules`, even if you are jus
   }]
 ```
 
-This will produce a `main.js` and an `extra.js`. `:depends-on` defines which other modules this module depends on, you may only have one module without a `:depends-on`, that will be the `default` module. In `:dev` mode the REPL and other devtools are injected into the `default` module. Beyond that `shadow-devtools` will do its best to move dependencies as close to the edges as possible. So everything only used by `my.app.extra` will end up in output file for `:extra`. Given that the REPL has some dependencies of its own which would move them to the `default` module this is not always possible. This should not matter in the end, the `:release` mode build will use the optimal setup.
+This will produce a `main.js` and an `extra.js`. `:depends-on` defines which other modules this module depends on, you may only have one module without a `:depends-on`, that will be the `default` module. In `:dev` mode the REPL and other devtools are injected into the `default` module. Beyond that `shadow-cljs` will do its best to move dependencies as close to the edges as possible. So everything only used by `my.app.extra` will end up in output file for `:extra`. Given that the REPL has some dependencies of its own which would move them to the `default` module this is not always possible. This should not matter in the end, the `:release` mode build will use the optimal setup.
 
 
 ## Live-Reloading
 
-`shadow-devtools` will automatically recompile your code in `:dev` mode but it will not automatically reload JS code for you. You may enable this by adding a bit of `:devtools` configuration to your build:
+`shadow-cljs` will automatically recompile your code in `:dev` mode but it will not automatically reload JS code for you. You may enable this by adding a bit of `:devtools` configuration to your build:
 
 ```clojure
 [{:id :app
@@ -205,7 +205,7 @@ By default the `:release` mode builds should just be a drop-in replacements for 
 
 You can add `:module-hash-names true` to your build config which will automatically create a MD5 signature for each generated output module file. That means that a `:main` module will generate a `main.<md5hash>.js` instead of just the default `main.js`. This file can be cached forever since a file with different contents will have a new name.
 
-This however means that including these files in your HTML gets a bit more complicated. For this purpose `shadow-devtools` generates a `manifest.json` in the configured `:public-dir`.
+This however means that including these files in your HTML gets a bit more complicated. For this purpose `shadow-cljs` generates a `manifest.json` in the configured `:public-dir`.
 
 This file contains a JSON description of the module config together with an extra `"js-name"` property which maps the original module name to the hashed name. You can use this file in your server to figure out which files to include.
 

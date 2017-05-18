@@ -42,6 +42,6 @@ During `:dev` the `:init` is only called once but all others may be called again
 
 These may serve as an example, most of the hard work is done by `shadow-build`.
 
-- [targets/browser.clj](https://github.com/thheller/shadow-devtools/blob/master/src/main/shadow/cljs/devtools/targets/browser.clj)
-- [targets/node_library.clj](https://github.com/thheller/shadow-devtools/blob/master/src/main/shadow/cljs/devtools/targets/node_library.clj)
-- [targets/node_script.clj](https://github.com/thheller/shadow-devtools/blob/master/src/main/shadow/cljs/devtools/targets/node_script.clj)
+- [targets/browser.clj](https://github.com/thheller/shadow-cljs/blob/master/src/main/shadow/cljs/devtools/targets/browser.clj)
+- [targets/node_library.clj](https://github.com/thheller/shadow-cljs/blob/master/src/main/shadow/cljs/devtools/targets/node_library.clj)
+- [targets/node_script.clj](https://github.com/thheller/shadow-cljs/blob/master/src/main/shadow/cljs/devtools/targets/node_script.clj)

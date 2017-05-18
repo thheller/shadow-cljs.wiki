@@ -1,4 +1,4 @@
-Once you have a REPL running with the required dependency you can use it to run everything `shadow-devtools` provides.
+Once you have a REPL running with the required dependency you can use it to run everything `shadow-cljs` provides.
 
 ### REPL
 

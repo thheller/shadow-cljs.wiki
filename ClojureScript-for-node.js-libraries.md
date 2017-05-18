@@ -1,6 +1,6 @@
 This example creates a `lib.js` file intended to be consumed via the normal `node.js` `require` mechanism.
 
-Please refer to the [using shadow-devtools page](using-shadow-devtools) for details on how to use the compiler. This page only covers the configuration part.
+Please refer to the [using shadow-cljs page](using-shadow-devtools) for details on how to use the compiler. This page only covers the configuration part.
 
 ### Code
 
@@ -37,7 +37,7 @@ hello
 As [:node-script](ClojureScript-for-node.js-scripts) this will only create the file specified in `:output-to`. The `:exports` map maps CLJS vars to the name they should be exported to.
 
 
-While in development `shadow-devtools` requires 2 dependencies which you can install via `npm`.
+While in development `shadow-cljs` requires 2 dependencies which you can install via `npm`.
 
 In the directory of `:output-to` create a `package.json` (or use `npm` to create it for you).
 

@@ -17,7 +17,7 @@ This page only describes how to run the compiler, please refer to the dedicated 
 
 # Usage
 
-`shadow-devtools` is implemented as a library, it is not a plugin for a build tool. Basically anything that is able to execute Clojure code can be used with this library.
+`shadow-cljs` is implemented as a library, it is not a plugin for a build tool. Basically anything that is able to execute Clojure code can be used with this library.
 
 Please see the dedicated pages for the most common build tools
 
