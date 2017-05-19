@@ -1,3 +1,8 @@
-`shadow-cljs` is a ClojureScript compilation library. It covers everything you need from development to production builds.
+`shadow-cljs` compiles your ClojureScript.
 
-Please refer to the [using shadow-cljs page](Using-shadow-devtools).
+## Quick Start guides
+
+- [Getting Started](Getting-Started.md)
+
+
+TBD: needs more words ...
