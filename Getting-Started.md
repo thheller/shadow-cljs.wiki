@@ -87,12 +87,12 @@ which will watch your `source-paths` and re-compile all `.cljs` files when you c
 
 When targeting `node` you may not actually need any additional configuration and you can use everything as is. If you want something more targeted that can be packaged more easily you can use these:
 
-- [node.js script](ClojureScript-for-node.js-scripts.md)
-- [node.js library](ClojureScript-for-node.js-libraries.md)
+- [node.js script](ClojureScript-for-node.js-scripts)
+- [node.js library](ClojureScript-for-node.js-libraries)
 
 Packaging the code to run it in a browser can either by done by
 
-- [shadow-cljs for the Browser](ClojureScript-for-the-browser.md) 
+- [shadow-cljs for the Browser](ClojureScript-for-the-browser)
 
 or by any other JS tool you might have used before. Most tools should not require any special configuration and should just work if you `yarn add shadow-cljs` or `npm install shadow-cljs` into your project and compile your code using `shadow-cljs`.
  

@@ -2,7 +2,7 @@
 
 ## Quick Start guides
 
-- [Getting Started](Getting-Started.md)
+- [Getting Started](Getting-Started)
 
 
 TBD: needs more words ...
