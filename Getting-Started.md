@@ -15,7 +15,7 @@ shadow-cljs -h
 
 [![Clojars Project](https://img.shields.io/clojars/v/thheller/shadow-devtools.svg)](https://clojars.org/thheller/shadow-devtools)
 
-Add the [[thheller/shadow-cljs]](https://clojars.org/thheller/shadow-cljs) artifact to your `:dependencies`.
+Add the [[thheller/shadow-cljs](https://clojars.org/thheller/shadow-cljs)] artifact to your `:dependencies`.
 
 ```
 lein run -m shadow.cljs.devtools.cli -h
