@@ -7,23 +7,22 @@ Please refer to the [using shadow-cljs page](using-shadow-devtools) for details 
 `shadow-cljs.edn` config:
 
 ```clojure
-[{:id :app
-  :target :browser
+{:id :app
+ :target :browser
 
-  :public-dir "public/assets/app/js"
-  :public-path "/assets/app/js"
+ :output-dir "public/assets/app/js"
+ :asset-path "/assets/app/js"
 
-  :modules
-  {:main
-   {:entries [my.app]}}
-  }]
+ :modules
+ {:main
+  {:entries [my.app]}}}
 ```
 
 This defines the `:app` build. It defines one module named `:main`. It will contain all compiled code that was referenced by the `my.app` "entry" namespaces and its dependencies.
 
-The compiler will produce one output file named `public/assets/app/js/main.js` which you can load in the browser using `/assets/app/js/main.js` path (via `:public-path`). The `:public-dir` is relative to your project root directory. I assume you are using a HTTP-Server to access your files, even in development. You may choose a relative `:public-path` as well but I recommend sticking to an absolute path.
+The compiler will produce one output file named `public/assets/app/js/main.js` which you can load in the browser using `/assets/app/js/main.js` path (via `:asset-path`). The `:output-dir` is relative to your project root directory. I assume you are using a HTTP-Server to access your files, even in development. You may choose a relative `:asset-path` as well but I recommend sticking to an absolute path.
 
-**One important note:** each build requires its own `:public-dir`, you may not put multiple builds into the same directory. This directory should also be exclusively owned by the build. There should be no other files in there. While `shadow-cljs` won't delete anything it is safer to leave it alone. The reason for this is that `shadow-devtools` will create many more files than just the `main.js` during development. This includes the source maps, the original sources and the generated sources. These files all end up in `public/assets/app/js/cljs-runtime/...` and would potentially conflict with files from other builds.
+**One important note:** each build requires its own `:output-dir`, you may not put multiple builds into the same directory. This directory should also be exclusively owned by the build. There should be no other files in there. While `shadow-cljs` won't delete anything it is safer to leave it alone. The reason for this is that `shadow-devtools` will create many more files than just the `main.js` during development. This includes the source maps, the original sources and the generated sources. These files all end up in `public/assets/app/js/cljs-runtime/...` and would potentially conflict with files from other builds.
 
 You do not need to use a directory layout like the above but I recommend it since it allows you to also but other related assets for the build next to it without interfering with it. (ie. `public/assets/app/css` or `public/assets/app/img`). It also has you covered should you need room for more builds.
 
@@ -32,19 +31,18 @@ You do not need to use a directory layout like the above but I recommend it sinc
 All `:browser` configurations are organized into `:modules`, even if you are just using one. These are Closure Modules (not UMD or generic JS modules), they only describe the way Closure is allowed to split the code into multiple files. By default you would only get one single file after Closure `:advanced` optimizations but sometimes you want to split this to reduce the amount of code the browser has to load initially. In `shadow-cljs` the `:modules` are also used during development, it will create "pseudo" module files (ie. `app.js`). There is no need to have different HTML for `:dev` or `:release` builds, you just work with the module files and the internals are hidden.
 
 ```clojure
-[{:id :app
-  :target :browser
+{:id :app
+ :target :browser
 
-  :public-dir "public/assets/app/js"
-  :public-path "/assets/app/js"
+ :output-dir "public/assets/app/js"
+ :asset-path "/assets/app/js"
 
-  :modules
-  {:main
-   {:entries [my.app]}
-   :extra
-   {:entries [my.app.extra]
-    :depends-on #{:main}}}
-  }]
+ :modules
+ {:main
+  {:entries [my.app]}
+  :extra
+  {:entries [my.app.extra]
+   :depends-on #{:main}}}}
 ```
 
 This will produce a `main.js` and an `extra.js`. `:depends-on` defines which other modules this module depends on, you may only have one module without a `:depends-on`, that will be the `default` module. In `:dev` mode the REPL and other devtools are injected into the `default` module. Beyond that `shadow-cljs` will do its best to move dependencies as close to the edges as possible. So everything only used by `my.app.extra` will end up in output file for `:extra`. Given that the REPL has some dependencies of its own which would move them to the `default` module this is not always possible. This should not matter in the end, the `:release` mode build will use the optimal setup.
@@ -55,22 +53,22 @@ This will produce a `main.js` and an `extra.js`. `:depends-on` defines which oth
 `shadow-cljs` will automatically recompile your code in `:dev` mode but it will not automatically reload JS code for you. You may enable this by adding a bit of `:devtools` configuration to your build:
 
 ```clojure
-[{:id :app
-  :target :browser
+{:id :app
+ :target :browser
 
-  :public-dir "public/assets/app/js"
-  :public-path "/assets/app/js"
+ :output-dir "public/assets/app/js"
+ :asset-path "/assets/app/js"
 
-  :modules
-  {:main
-   {:entries [my.app]}
-   :extra
-   {:entries [my.app.extra]
-    :depends-on #{:main}}}
+ :modules
+ {:main
+  {:entries [my.app]}
+  :extra
+  {:entries [my.app.extra]
+   :depends-on #{:main}}}
     
-  :devtools
-  {:before-load my.app/stop
-   :after-load my.app/start}}]
+ :devtools
+ {:before-load my.app/stop
+  :after-load my.app/start}}
 ```
 
 `:before-load` should point to a function with no arguments that will be called before any code is reloaded. `:after-load` will be called once all files have been reloaded.
@@ -120,20 +118,19 @@ At runtime you may use the `shadow.loader` namespace to load modules. You may al
 #### Config
 
 ```clojure
-[{:id :app
-  :target :browser
+{:id :app
+ :target :browser
 
-  :public-dir "public/assets/app/js"
-  :public-path "/assets/app/js"
+ :output-dir "public/assets/app/js"
+ :asset-path "/assets/app/js"
 
-  :module-loader true
-  :modules
-  {:main
-   {:entries [my.app]}
-   :extra
-   {:entries [my.app.extra]
-    :depends-on #{:main}}}
-  }]
+ :module-loader true
+ :modules
+ {:main
+  {:entries [my.app]}
+  :extra
+  {:entries [my.app.extra]
+   :depends-on #{:main}}}}
 ```
 
 #### Code
@@ -174,23 +171,22 @@ Using the loader is not without cost. It has a few dependencies which you may no
 `:modules` may also be used to generate `.js` file intended to be used as a Web Worker. You may declare any module (except the `default`) as a Web Worker by setting `:web-worker true`. The generated file will contain some additional bootstrap code which will load its dependencies automatically. The way `:modules` work also ensure that code used only by the worker will also only be in the final `.js` file for the worker. Each worker should have a dedicated CLJS namespace.
 
 ```clojure
-[{:id :app
-  :target :browser
+{:id :app
+ :target :browser
 
-  :public-dir "public/assets/app/js"
-  :public-path "/assets/app/js"
+ :output-dir "public/assets/app/js"
+ :asset-path "/assets/app/js"
 
-  :modules
-  {:main
-   {:entries [my.app]}
-   :extra
-   {:entries [my.app.extra]
-    :depends-on #{:main}}}
-   :worker
-   {:entries [my.app.worker]
-    :depends-on #{:main}
-    :web-worker true}
-  }]
+ :modules
+ {:main
+  {:entries [my.app]}
+  :extra
+  {:entries [my.app.extra]
+   :depends-on #{:main}}}
+  :worker
+  {:entries [my.app.worker]
+   :depends-on #{:main}
+   :web-worker true}}
 ```
 
 This will generate a `worker.js` file which you can use to start the Web Worker. It will have all code from the `:main` module available but not `:extra`. The code in the `my.app.worker` ns will only ever execute in the worker. Worker generation in `:dev` and `:release` mode.
@@ -205,7 +201,7 @@ By default the `:release` mode builds should just be a drop-in replacements for 
 
 You can add `:module-hash-names true` to your build config which will automatically create a MD5 signature for each generated output module file. That means that a `:main` module will generate a `main.<md5hash>.js` instead of just the default `main.js`. This file can be cached forever since a file with different contents will have a new name.
 
-This however means that including these files in your HTML gets a bit more complicated. For this purpose `shadow-cljs` generates a `manifest.json` in the configured `:public-dir`.
+This however means that including these files in your HTML gets a bit more complicated. For this purpose `shadow-cljs` generates a `manifest.json` in the configured `:output-dir`.
 
 This file contains a JSON description of the module config together with an extra `"js-name"` property which maps the original module name to the hashed name. You can use this file in your server to figure out which files to include.
 
@@ -226,9 +222,9 @@ Adding `:bundle-foreign :separate` (defaults to `:inline`) to your build config 
 
 So you may get:
 
-- `public-dir/main.js`
-- `public-dir/extra-foreign-<md5hash>.js`
-- `public-dir/extra.js`
+- `output-dir/main.js`
+- `output-dir/extra-foreign-<md5hash>.js`
+- `output-dir/extra.js`
 
 The foreign files must be loaded before loading the actual module. When using the `:module-loader` this is done for you. Otherwise the `manifest.json` contains an extra `"foreign"` entry for each module which had foreign includes.
 

@@ -15,11 +15,11 @@ Please refer to the [using shadow-cljs page](using-shadow-devtools) for details 
 ### Configuration
 
 ```clojure
-[{:id :library
-  :target :node-library
-  :output-to "out/demo-library/lib.js"
-  :exports
-  {:hello demo.lib/hello}}]
+{:id :library
+ :target :node-library
+ :output-to "out/demo-library/lib.js"
+ :exports
+ {:hello demo.lib/hello}}
 ```
 
 ### Runtime
