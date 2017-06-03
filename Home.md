@@ -1,8 +1,1 @@
-`shadow-cljs` compiles your ClojureScript.
-
-## Quick Start guides
-
-- [Getting Started](Getting-Started)
-
-
-TBD: needs more words ...
+[README](https://github.com/thheller/shadow-cljs/blob/master/README.md)

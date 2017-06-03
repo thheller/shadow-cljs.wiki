@@ -1,3 +1,5 @@
+Please refer to the [README](https://github.com/thheller/shadow-cljs/blob/master/README.md) for details on how to use the compiler. This page only covers the configuration part.
+
 ### Code
 
 ```clojure
@@ -16,8 +18,6 @@
   :output-to "out/demo-script/script.js"
   }]
 ```
-
-Please refer to the [using shadow-cljs page](using-shadow-devtools) for details on how to use the compiler. This page only covers the configuration part.
 
 When compiled this results in a standalone `out/demo-script/script.js` file intended to be called via `node script.js <command line args>`. It will call the `(demo.script/main <command line args>)` function on startup.
 

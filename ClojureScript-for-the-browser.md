@@ -1,6 +1,6 @@
 This page covers the basics of everything you need to know to configure a ClojureScript build for the browser. `shadow-cljs` takes care of the most important settings for you so you just need to configure the basics.
 
-Please refer to the [using shadow-cljs page](using-shadow-devtools) for details on how to use the compiler. This page only covers the configuration part.
+Please refer to the [README](https://github.com/thheller/shadow-cljs/blob/master/README.md) for details on how to use the compiler. This page only covers the configuration part.
 
 ## Basic example
 

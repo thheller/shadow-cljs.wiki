@@ -1,6 +1,6 @@
 This example creates a `lib.js` file intended to be consumed via the normal `node.js` `require` mechanism.
 
-Please refer to the [using shadow-cljs page](using-shadow-devtools) for details on how to use the compiler. This page only covers the configuration part.
+Please refer to the [README](https://github.com/thheller/shadow-cljs/blob/master/README.md) for details on how to use the compiler. This page only covers the configuration part.
 
 ### Code
 
