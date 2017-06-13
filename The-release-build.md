@@ -36,6 +36,8 @@ The output result is a JavaScript file compiled with ClojureScript compiler and 
 
 ### `:npm-module` target
 
+> Experimental
+
 To compile and optimize code that can Webpack users may need in production, you can add config:
 
 ```edn
@@ -49,7 +51,11 @@ To compile and optimize code that can Webpack users may need in production, you 
 The `build-id` here is `npm`, and for the fields,
 
 * `:compiler-options` *TBD*
-* `:externs` for externs files. It's optional
+* `:externs` for externs files. It's optional but sometimes required by Closure Compiler to perform DCE. And there's a command you can try to find out where externs is needed:
+
+```bash
+shadow-cljs --build npm --check
+```
 
 Then run command to generate the files:
 
@@ -59,13 +65,9 @@ shadow-cljs --build npm --release
 
 It will generate multiple optimized(with DCE) `.js` files in `target/` folder, which also supports CommonJS and can be consumed by Webpack.
 
-One more tip for externs, there's a command you can try to find out where externs is needed:
-
-```bash
-shadow-cljs --build npm --check
-```
-
 *TBD*. Some more technical details. https://github.com/thheller/shadow-cljs/issues/24
+
+> JS side would remain as `require("shadow-cljs/demo.foo").foo()` but the CLJS side would need to add the `:export` meta to anything that should be accessible from the outside, ie. `(defn ^:export foo [] ..)`.
 
 ### Other targets
 
