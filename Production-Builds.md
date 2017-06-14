@@ -102,7 +102,7 @@ If you get no warnings you are done.
 
 TBD
 
-```
+```clojure
 ;; shadow-cljs.edn configuration
 {:source-paths ["src"]
  :dependencies []
