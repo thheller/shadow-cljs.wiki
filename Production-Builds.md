@@ -29,7 +29,7 @@ You'll usually end up with one file but some `:target` presets use `:modules` to
 
 During development you compile this build via 
 ```
-shadow-cljs --build app --once # (or --dev)
+shadow-cljs compile app # (or `watch app`)
 ```
 
 During development this produces the files in the `public/js` directory with a `.js` file per `:module`.
@@ -49,7 +49,7 @@ public
 Taking that build to production only requires running
 
 ```
-shadow-cljs --build app --release
+shadow-cljs release app
 ```
 
 It will produce the same files but this time they are optimized by the Closure Compiler and the `cljs-runtime` directory is no longer required. So you only need the three `.js` files. `manifest.json` contains some useful information about your build that other tools can use but for now it is safe to ignore.
@@ -93,7 +93,7 @@ Since release builds by default run through `:advanced` compilation by the Closu
 The `--check` command compiles your files in `:release` mode but only runs the code through the Closure Compiler checks. Its a quick way to discover missing externs.
 
 ```
-shadow-cljs --build app --check
+shadow-cljs check app
 ``` 
 
 If you get no warnings you are done.
