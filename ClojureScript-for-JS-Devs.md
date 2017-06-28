@@ -16,7 +16,7 @@ Running the `shadow-cljs` command requires that you have a Java SDK installed an
 
 ## Quick Start
 
-On the first run `shadow-cljs` will ask to create a configuration file if none is found.
+`shadow-cljs` requires a config file and won't launch without it, run `shadow-cljs init` to create one.
 
 ClojureScript organizes files into namespaces which means that a `demo.foo` namespace should be inside a `src/demo/foo.cljs` file. Where `src` is the default source path the `shadow-cljs` tool will use to look for `.cljs` files. 
 
