@@ -32,15 +32,15 @@ To get started create `src/demo/foo.cljs` in your favorite editor.
 To compile all `.cljs` files run
 
 ```
-shadow-cljs --once
+shadow-cljs compile npm
 ```
 
-This will compile the CLJS sources once and then exit. Running `shadow-cljs --dev` will compile and re-compile when source files change.
+This will compile the CLJS sources once and then exit. Running `shadow-cljs watch npm` will compile and re-compile when source files change.
 
 On the first run it will start downloading some CLJS dependencies. After doing so the compilation should start and finish with a `Build completed.` message.
 
 ```
-[:npm-module] Build completed. (16 files, 5 compiled, 0 warnings, 7.91s)
+[:npm] Build completed. (16 files, 5 compiled, 0 warnings, 7.91s)
 ```
 
 Now it is time to use that CLJS code by just running `node`.
