@@ -4,6 +4,7 @@
 - [Leiningen](Leiningen)
 - [Boot](Boot)
 - [REPL](REPL)
+- [Cursive](Cursive)
 
 # Targets
 
