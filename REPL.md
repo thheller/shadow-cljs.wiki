@@ -37,7 +37,6 @@ rlwrap lein run -m clojure.main
 Embedded mode is about background worker management. A Worker is responsible for compiling your build on file changes and handling the REPL. You may start one worker per build, they can run in parallel.
 
 ```clojure
-(require '[shadow.cljs.devtools.embedded :as shadow])
 (shadow/start-worker :your-build-id)
 ```
 
