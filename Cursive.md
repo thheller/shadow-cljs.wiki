@@ -40,6 +40,8 @@ shadow-cljs - REPL - see (help), :repl/quit to exit
 
 Then select "Connect to a server" and write the corresponding nRepl port (`38488` above, which can also be found in ` target/shadow-cljs`).
 
+[[https://raw.githubusercontent.com/wiki/thheller/shadow-cljs/images/Cursive-Configurations-REPL-port.png|alt=cursive-configurations-repl-port]]
+
 If you are starting and stopping frequently, setting the port every time can be a bit inconvenient, so you might want to do:
 
 ```bash
