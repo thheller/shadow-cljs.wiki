@@ -5,7 +5,7 @@ Once you have a REPL running with the required dependency you can use it to run 
 ```clojure
 (require '[shadow.cljs.devtools.api :as shadow])
 
-(shadow/once :your-build-id)
+(shadow/compile :your-build-id)
 ;; or
 (shadow/release :your-build-id)
 ```
