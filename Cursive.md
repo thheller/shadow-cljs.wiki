@@ -23,7 +23,7 @@ I hope to see support for `shadow-cljs` in Cursive at some point.
 
 In order to connect to a REPL in Cursive you have to create a new so called Configuration. Historically you have two Clojure REPL configurations: Local or Remote.
 
-In case of `shadow-cljs clj-repl/cljs-repl/node-repl` you will need a Remote configuration. First of all launch the command in a terminal (the Cursive terminal is fine too):
+In case of `shadow-cljs clj-repl | cljs-repl | node-repl` you will need a Remote configuration. First of all launch the command in a terminal (the Cursive terminal is fine too):
 
 ```bash
 yarn shadow-cljs clj-repl
