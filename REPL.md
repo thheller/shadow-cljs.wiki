@@ -60,7 +60,7 @@ Stop all builds:
 
 #### Command Line Launchers
 
-The command line switches `clj-repl | cljs-repl| node-repl` allow you to bootstrap workers (and REPLs) without a hunch:
+The command line switches `clj-repl | cljs-repl | node-repl` allow you to bootstrap workers (and REPLs) without a hunch:
 
 ```console
 shadow-cljs cljs-repl your-build-id
@@ -69,7 +69,7 @@ shadow-cljs cljs-repl your-build-id
 The above command will start a worker and a REPL for the given build-id. The REPL will be waiting for the JS runtime to be connected and until you do that, you will always only see the following:
 
 ```console
-[0:0]~cljs.user=> (require 'logpoc.core)
+[0:0]~cljs.user=> (require 'my-namespace.core)
 There is no connected JS runtime.
 ```
 
