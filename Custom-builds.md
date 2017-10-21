@@ -4,9 +4,9 @@ This function receives one argument (the compiler state) and must return this af
 
 The compiler provides 3 special keys from the `shadow.cljs.devtools.compiler` namespace.
 
-- `shadow.cljs.devtools.compiler/config` the build config map from your `shadow-cljs.edn` file.
-- `shadow.cljs.devtools.compiler/mode` either `:dev` or `:release`
-- `shadow.cljs.devtools.compiler/stage` a keyword, see below
+- `shadow.build/config` the build config map from your `shadow-cljs.edn` file.
+- `shadow.build/mode` either `:dev` or `:release`
+- `shadow.build/stage` a keyword, see below
 
 You then specify the fully qualified name of the function as the `:target` for your build. In this case `:target build/custom`. Which namespace you put this in is up to you.
 
