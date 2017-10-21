@@ -214,21 +214,6 @@ Some additional information is included but you should only need these:
 
 I recommend using this `manifest.json` to configure the server side. `:dev` builds also produce this file and you may check this file for modifications to know when a new build completed. I use this file in production to know when a new CLJS release build should be loaded.
 
-## :bundle-foreign
-
-By default foreign includes (eg. CLJSJS packages) are included with each module, it will however be fairly common for your code to change more frequently than your dependencies. It is desireable to cache the foreign files for longer.
-
-Adding `:bundle-foreign :separate` (defaults to `:inline`) to your build config will produce an additional file for each module that has foreign dependencies.
-
-So you may get:
-
-- `output-dir/main.js`
-- `output-dir/extra-foreign-<md5hash>.js`
-- `output-dir/extra.js`
-
-The foreign files must be loaded before loading the actual module. When using the `:module-loader` this is done for you. Otherwise the `manifest.json` contains an extra `"foreign"` entry for each module which had foreign includes.
-
-
 
 #### TBD:
 - mention `shadow-util`?
