@@ -12,6 +12,8 @@ You then specify the fully qualified name of the function as the `:target` for y
 
 ### Example
 
+If your `:source-path` is `src` then create a `src/build.clj`.
+
 ```clojure
 (ns build
   (:require [shadow.build :as build]
@@ -23,6 +25,8 @@ You then specify the fully qualified name of the function as the `:target` for y
       (call-rsync)
     state))
 ```
+
+This would call a `call-rsync` (undefined here, can do pretty much everything you want here) fn after every successful dev build.
 
 The `state` is a clojure map representing the full `shadow-build` compiler state. TBD: open an issue if you want to know more about this.
 
