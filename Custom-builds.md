@@ -14,14 +14,14 @@ You then specify the fully qualified name of the function as the `:target` for y
 
 ```clojure
 (ns build
-  (:require [shadow.cljs.devtools.compiler :as comp]
-            [shadow.cljs.devtools.targets.browser :as browser]
-            [shadow.cljs.build :as cljs]))
+  (:require [shadow.build :as build]
+            [shadow.build.targets.browser :as browser]))
 
-(defn custom [{::comp/keys [stage mode config] :as state}]
-  (when (= stage :init)
-    (prn :hello-world))
-  (browser/process state))
+(defn custom [{::build/keys [stage mode config] :as state}]
+  (let [state (browser/process state]
+    (when (and (= :flush stage) (= :dev mode))
+      (call-rsync)
+    state))
 ```
 
 The `state` is a clojure map representing the full `shadow-build` compiler state. TBD: open an issue if you want to know more about this.
@@ -42,6 +42,6 @@ During `:dev` the `:init` is only called once but all others may be called again
 
 These may serve as an example, most of the hard work is done by `shadow-build`.
 
-- [targets/browser.clj](https://github.com/thheller/shadow-cljs/blob/master/src/main/shadow/cljs/devtools/targets/browser.clj)
-- [targets/node_library.clj](https://github.com/thheller/shadow-cljs/blob/master/src/main/shadow/cljs/devtools/targets/node_library.clj)
-- [targets/node_script.clj](https://github.com/thheller/shadow-cljs/blob/master/src/main/shadow/cljs/devtools/targets/node_script.clj)
+- [targets/browser.clj](https://github.com/thheller/shadow-cljs/blob/master/src/main/shadow/build/targets/browser.clj)
+- [targets/node_library.clj](https://github.com/thheller/shadow-cljs/blob/master/src/main/shadow/build/cljs/devtools/targets/node_library.clj)
+- [targets/node_script.clj](https://github.com/thheller/shadow-cljs/blob/master/src/main/shadow/build/cljs/devtools/targets/node_script.clj)
