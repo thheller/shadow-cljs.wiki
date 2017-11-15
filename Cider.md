@@ -15,29 +15,7 @@ Read more on https://github.com/thheller/shadow-cljs/issues/62.
  [[cider/cider-nrepl "0.16.0-SNAPSHOT"]]
 
  :nrepl
- {:port 8202
-  :middleware
-  [cider.nrepl/wrap-apropos
-   cider.nrepl/wrap-classpath
-   cider.nrepl/wrap-complete
-   cider.nrepl/wrap-debug
-   cider.nrepl/wrap-enlighten
-   cider.nrepl/wrap-format
-   cider.nrepl/wrap-info
-   cider.nrepl/wrap-inspect
-   cider.nrepl/wrap-macroexpand
-   cider.nrepl/wrap-ns
-   cider.nrepl/wrap-out
-   cider.nrepl/wrap-pprint
-   cider.nrepl/wrap-pprint-fn
-   cider.nrepl/wrap-refresh
-   cider.nrepl/wrap-resource
-   cider.nrepl/wrap-spec
-   cider.nrepl/wrap-stacktrace
-   cider.nrepl/wrap-test
-   cider.nrepl/wrap-trace
-   cider.nrepl/wrap-tracker
-   cider.nrepl/wrap-undef
-   cider.nrepl/wrap-version]}
-
+ {:port 8202}
 ```
+
+`shadow-cljs` will add the required `cider-nrepl` middleware when it finds `cider.nrepl` on your classpath, ie. in your dependencies.
