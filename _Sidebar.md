@@ -5,6 +5,7 @@
 - [Boot](Boot)
 - [REPL](REPL)
 - [Cursive](Cursive)
+- [Cider](Cider)
 
 # Targets
 
