@@ -8,11 +8,7 @@ When you connect to the nREPL it will start out as CLJ. You can select a running
 (shadow.cljs.devtools.api/nrepl-select :id-of-build)
 ```
 
-You can now eval code using `C-c C-c` (eval a block), `C-x C-e` (eval sexp), or `C-c C-k` (eval buffer). If you see an error like "`cider-load-buffer' needs a ClojureScript REPL", you need to switch the repl namespace so Emacs is aware that the repl buffer is in fact a cljs repl. Type the following in the repl buffer:
-
-```clj
-(ns cljs.user)
-```
+You can now eval code using `C-c C-c` (eval a block), `C-x C-e` (eval sexp), or `C-c C-k` (eval buffer). If you see an error like "`cider-load-buffer' needs a ClojureScript REPL", you need to hit enter once in the repl buffer.
 
 Emacs will now recognize that you have a cljs repl buffer and evals should be working.
 
