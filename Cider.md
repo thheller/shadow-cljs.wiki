@@ -8,9 +8,7 @@ When you connect to the nREPL it will start out as CLJ. You can select a running
 (shadow.cljs.devtools.api/nrepl-select :id-of-build)
 ```
 
-You can now eval code using `C-c C-c` (eval a block), `C-x C-e` (eval sexp), or `C-c C-k` (eval buffer). If you see an error like "`cider-load-buffer' needs a ClojureScript REPL", you need to hit enter once in the repl buffer.
-
-Emacs will now recognize that you have a cljs repl buffer and evals should be working.
+You can now eval code using `C-c C-c` (eval a block), `C-x C-e` (eval sexp), or `C-c C-k` (eval buffer). If you see an error like "`cider-load-buffer' needs a ClojureScript REPL", you need to hit enter once in the repl buffer. Emacs will now recognize that you have a cljs repl buffer and evals should be working.
 
 Read more on https://github.com/thheller/shadow-cljs/issues/62.
 
