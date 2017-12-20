@@ -165,6 +165,13 @@ At runtime you may use the `shadow.loader` namespace to load modules. You may al
 
 Using the loader is not without cost. It has a few dependencies which you may not be using otherwise. In my production app using `:module-loader true` adds about 8KB gzip'd to the default module. This will vary depending on how much of `goog.net`, `goog.events` you are already using. In `:dev` this will add much more due to `goog.debug` and `goog.log` but those will be removed in `:release` mode.
 
+## Pushstate
+Add the following to support push state in the dev server, by always returning index.html if files don’t exist:
+```
+ :devtools
+ {:http-handler shadow.http.push-state/handle
+ }}
+```
 
 ## Web Workers
 
