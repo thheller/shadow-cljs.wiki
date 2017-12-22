@@ -3,18 +3,12 @@
 - [shadow-cljs via npm](ClojureScript-for-JS-Devs)
 - [Leiningen](Leiningen)
 - [Boot](Boot)
-
-----
-
 - [REPL](REPL)
+
+## Editor Support 
+
 - [Cursive](Cursive)
 - [Cider](Cider)
-
-----
-
-- [FAQ](FAQ)
-- [Production Builds](Production-Builds)
-
 
 # Targets
 
@@ -22,3 +16,8 @@
 - [node.js script](ClojureScript-for-node.js-scripts)
 - [node.js library](ClojureScript-for-node.js-libraries)
 - [Custom (advanced)](Custom-builds)
+
+----
+
+- [FAQ](FAQ)
+- [Production Builds](Production-Builds)
