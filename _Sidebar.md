@@ -6,6 +6,7 @@
 - [REPL](REPL)
 - [Cursive](Cursive)
 - [Cider](Cider)
+- [FAQ](FAQ)
 
 # Targets
 
