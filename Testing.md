@@ -1,0 +1,1 @@
+For now, see this comment: https://github.com/thheller/shadow-cljs/issues/57#issuecomment-346464244
