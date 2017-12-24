@@ -20,6 +20,6 @@
 ----
 
 - [FAQ](FAQ)
-- [Production Builds (`:release`)](Production-Builds)
+- [Production Builds (`release` mode)](Production-Builds)
 - [Testing](Testing)
 - [Externs](Externs)
