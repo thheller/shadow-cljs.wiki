@@ -20,5 +20,5 @@
 ----
 
 - [FAQ](FAQ)
-- [`:release` builds](Production-Builds)
+- [Production Builds (`:release`)](Production-Builds)
 - [Testing](Testing)
