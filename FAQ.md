@@ -9,7 +9,7 @@ mvn dependency:tree;
 
 ### How do I specify options _only_ for `dev` or `release` mode?
 
-Inside a build's config map, you may nest additional, mode-specific config values under `:dev` or `:release` keys. These override values should be in a map (of the same 'shape' as any other build config), which will only take effect in `dev` or `release` mode. 
+Inside a build's config map, you may nest additional, mode-specific config values under `:dev` or `:release` keys. These override values should be in a map of the same 'shape' as any other build config.
 
 Example:
 
