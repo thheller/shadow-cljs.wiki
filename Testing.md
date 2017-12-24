@@ -1,4 +1,4 @@
-the following was just from https://github.com/thheller/shadow-cljs/issues/57#issuecomment-346464244 
+from https://github.com/thheller/shadow-cljs/issues/57#issuecomment-346464244 
 
 ----
 
