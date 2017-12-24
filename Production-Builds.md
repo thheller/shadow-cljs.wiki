@@ -1,6 +1,6 @@
-Creating production/release versions of your builds is covered by the `--release` mode flag in the `shadow-cljs` CLI tool. It takes the same configuration that you are using during development but applies a few extra settings and runs the code through the Closure Compiler.
+The same `shadow-cljs` build config can be re-used during development and for creating production releases. When you run `shadow-cljs release <some-build-id>`, it just applies a few extra settings and runs the code through the Closure Compiler.
 
-You'll usually end up with one file but some `:target` presets use `:modules` to allow you to split your code into smaller JS files that you can load on demand. Since that will be the most common for `:browser` I'll use that as an example.
+Some `:target` presets, like `:browser`, use `:modules` to allow you to split your code into smaller JS files that you can load on demand. Production releases create one file for each module specified in `:modules`. Many projects will use just one module, often called `:base`. This will cause a single `base.js` file to be created.
 
 ### Configuration
 
@@ -8,7 +8,6 @@ You'll usually end up with one file but some `:target` presets use `:modules` to
 ;; shadow-cljs.edn configuration
 {:source-paths ["src"]
  :dependencies []
- :server {:autostart #{:app}}
  :builds
  {:app
   {:target :browser
@@ -40,6 +39,7 @@ public
     ├── cljs-runtime (lots of .js files omitted)
     ├── common.js
     ├── manifest.json
+    ├── manifest.edn
     ├── page-a.js
     └── page-b.js
 ```
@@ -52,19 +52,18 @@ Taking that build to production only requires running
 shadow-cljs release app
 ```
 
-It will produce the same files but this time they are optimized by the Closure Compiler and the `cljs-runtime` directory is no longer required. So you only need the three `.js` files. `manifest.json` contains some useful information about your build that other tools can use but for now it is safe to ignore.
+It will produce the same files, but this time they are optimized by the Closure Compiler and the `cljs-runtime` directory is no longer required. So you only need the three `.js` files. `manifest.edn` contains some useful information about your build that other tools can use but for now it is safe to ignore.
 
 ### Release-only Configuration
 
-`shadow-cljs` lets you override certain settings for release mode. Most of your config will usually be the same as in development but you can override each option easily by specifying a nested `:release` map.
+Options that should only take effect in `release` mode can be specified under the `:release` key. It should be a map with the same format as an ordinary build config map.
 
-Suppose you want to put your release files into a different directory. You can do that by adjusting the config like this
+Example: suppose you want to put your release files into a different directory. You can do that by adjusting the config like this:
 
 ```clojure
 ;; shadow-cljs.edn configuration
 {:source-paths ["src"]
  :dependencies []
- :server {:autostart #{:app}}
  :builds
  {:app
   {:target :browser
