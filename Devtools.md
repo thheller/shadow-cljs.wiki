@@ -14,6 +14,9 @@ TODO: explan `:devtools` key in a build-options map
 
   ;; enable pushstate routes for dev server (returns index.html for not-found routes)
   :http-handler shadow.http.push-state/handle
+
+  ;; preloads the given namespaces, only in dev
+  :preloads [some-ns.core]
  }
 ```
 
