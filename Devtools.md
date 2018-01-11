@@ -10,7 +10,11 @@ TODO: explan `:devtools` key in a build-options map
   :before-load my.app/stop
   
   ;; calls a functions after reloading
-  :after-load my.app/start}
+  :after-load my.app/start
+
+  ;; enable pushstate routes for dev server (returns index.html for not-found routes)
+  :http-handler shadow.http.push-state/handle
+ }
 ```
 
 If either `:before-load` or `:after-load` is specified, :autoload will be automatically enabled.
