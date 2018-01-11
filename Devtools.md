@@ -1,4 +1,4 @@
-TODO: explan `:devtools` key in a build-options map 
+TODO: add all `:devtools` keys to the following example
 
 ```clj
  :devtools
