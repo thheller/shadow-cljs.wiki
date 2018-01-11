@@ -17,6 +17,9 @@ TODO: add all `:devtools` keys to the following example
 
   ;; preloads the given namespaces, only in dev
   :preloads [some-ns.core]
+
+  ;; load scripts using `fetch` instead of the default closure debug loader
+  :async-require true
  }
 ```
 
