@@ -1,7 +1,7 @@
 TODO: explan `:devtools` key in a build-options map 
 
-```
-:devtools
+```clj
+ :devtools
  {;; enable auto-reload 
   :autoload true 
   ;; calls a function before reloading
