@@ -2,10 +2,13 @@ TODO: explan `:devtools` key in a build-options map
 
 ```clj
  :devtools
- {;; enable auto-reload 
+ {
+  ;; enable auto-reload 
   :autoload true 
+  
   ;; calls a function before reloading
   :before-load my.app/stop
+  
   ;; calls a functions after reloading
   :after-load my.app/start}
 ```
