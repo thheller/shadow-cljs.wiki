@@ -12,7 +12,7 @@ First off you should run `npm install -g shadow-cljs` or `yarn global add shadow
 
 You may also skip the global install and `npm install --save shadow-cljs` (or `yarn add shadow-cljs`) and then use `./node_modules/shadow-cljs/bin/shadow-cljs`. The examples will assume you did the global install.
  
-Running the `shadow-cljs` command requires that you have a Java SDK installed and that the `java` command is available. You may run `npm install -g node-jre` to install a Java SDK via `npm`.
+Running the `shadow-cljs` command requires that you have a Java SDK installed and that the `java` command is available.
 
 ## Quick Start
 
