@@ -9,6 +9,7 @@
 
 - [Cursive](Cursive)
 - [Cider](Cider)
+- [Calva (VS Code)](Calva)
 
 # Targets
 
