@@ -1,3 +1,5 @@
+### This is outdated. Please refer to [:node-script](https://shadow-cljs.github.io/docs/UsersGuide.html#target-node-script) section in the User's Guide instead.
+
 Please refer to the [README](https://github.com/thheller/shadow-cljs/blob/master/README.md) for details on how to use the compiler. This page only covers the configuration part.
 
 ### Code
