@@ -1,3 +1,5 @@
+### This is outdated. Please refer to [:node-library](https://shadow-cljs.github.io/docs/UsersGuide.html#target-node-library) section in the User's Guide instead.
+
 This example creates a `lib.js` file intended to be consumed via the normal `node.js` `require` mechanism.
 
 Please refer to the [README](https://github.com/thheller/shadow-cljs/blob/master/README.md) for details on how to use the compiler. This page only covers the configuration part.
