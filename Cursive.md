@@ -45,7 +45,7 @@ Then select "Connect to a server" and write the corresponding nRepl port (`38488
 If you are starting and stopping frequently, setting the port every time can be a bit inconvenient, so you might want to do:
 
 ```bash
-$ ln -sv target/shadow-cljs/nrepl.port .nrepl-port
+$ ln -sv .shadow-cljs/nrepl.port .nrepl-port
 ```
 
 And select the "Use Leiningen REPL port" instead.
