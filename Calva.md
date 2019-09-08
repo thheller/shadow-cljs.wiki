@@ -2,7 +2,7 @@
 
 Since Calva uses nRepl and Cider you need to include this dependency in `shadow-cljs.edn`:
 
-```[cider/cider-nrepl "0.16.0"]```
+```[cider/cider-nrepl "0.22.1"]```
 
 `shadow-cljs` will inject the required `cider-nrepl` middleware once it sees this dependency.
 
