@@ -1,1 +1,0 @@
-See: [Improved Externs Inference](https://code.thheller.com/blog/shadow-cljs/2017/11/06/improved-externs-inference.html)
